@@ -119,3 +119,37 @@
   .global-toast { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* PDC live hub and saved admin match */
+.stream-saved-match {
+  display: grid;
+  gap: 4px;
+  margin-top: 11px;
+  padding: 11px 13px;
+  border: 1px solid #334a61;
+  border-radius: 10px;
+  background: #101c2a;
+}
+.stream-saved-match span {
+  color: #9fb0c4;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.stream-saved-match a {
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 850;
+}
+.stream-saved-match small {
+  color: #8396ad;
+  font-size: 10px;
+}
+#socialLive .stream-launch { align-items: center; }
+#socialLive .stream-launch .btn { min-height: 44px; }
+@media(max-width:760px) {
+  #socialLive .stream-launch { align-items: stretch; }
+  #socialLive .stream-launch .btn,
+  #socialLive .stream-launch a { width: 100%; text-align: center; }
+}
