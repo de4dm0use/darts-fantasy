@@ -76,7 +76,7 @@ button.setAttribute('aria-selected',String(active));
 if(button.closest('.mobile-bottom-nav')){if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')}
 button.tabIndex=active?0:-1;
 });
-if(tab==='community')loadCommunityBets();if(tab==='overview')renderHomeDashboard();if(tab==='leaderboard')loadLeaderboard();
+if(tab==='community')loadCommunityBets();if(tab==='overview')renderHomeDashboard();if(tab==='leaderboard')loadLeaderboard();if(tab==='stream'){const loadButton=$('loadPdcFrame');if(loadButton&&!$('pdcPlayerFrame'))loadButton.click()}
 }
 function initDeviceMode(){const mobileQuery=window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)');const apply=()=>{const mobile=mobileQuery.matches;document.body.classList.toggle('is-mobile',mobile);document.body.dataset.device=mobile?'mobile':'desktop'};apply();if(mobileQuery.addEventListener)mobileQuery.addEventListener('change',apply);else if(mobileQuery.addListener)mobileQuery.addListener(apply);window.addEventListener('orientationchange',apply)}
 function initAppTabs(){
@@ -316,6 +316,7 @@ try{
 const {data,error}=await sb.from('darts_live_stream_config').select('platform,video_id,source_url,updated_at').eq('singleton',true).maybeSingle();
 if(error)throw error;
 renderSharedStream(data);
+if(document.body.dataset.activeTab==='stream'){const loadButton=$('loadPdcFrame');if(loadButton&&!$('pdcPlayerFrame'))loadButton.click()}
 }catch(e){
 $('streamStatus').textContent='Could not load shared stream: '+e.message;
 $('sharedLivePlayer').innerHTML='<div class="empty">The shared stream is temporarily unavailable.</div>';
