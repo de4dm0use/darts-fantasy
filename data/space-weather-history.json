@@ -2924,5 +2924,12 @@
     "sunspots": 67.0,
     "kp": 3.0,
     "solarWind": null
+  },
+  {
+    "updated": "2026-12-30T18:59:43.492336+00:00",
+    "sfi": 110.0,
+    "sunspots": 67.0,
+    "kp": 3.0,
+    "solarWind": null
   }
 ]
